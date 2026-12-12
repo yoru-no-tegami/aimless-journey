@@ -447,3 +447,8 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 #ptabs .step-num{ background:transparent; color:var(--rose); font-size:11px; width:auto; height:auto; margin-right:5px; }
 #ptabs button.now .step-num{ background:transparent; color:var(--rose-deep); }
 #ptabs .step-arrow{ color:#d8c2c8; font-size:11px; }
+
+.wrap{ max-width:640px; padding:0 30px 160px; }
+.work{ padding:13px 15px; margin:10px 0; }
+.work h3{ font-size:15px; }
+.mview-back-btn{ display:block; margin:14px auto 4px; border:1px solid rgba(185,138,148,.45); border-radius:999px; background:#fff; color:var(--rose-deep); padding:8px 26px; font-size:13px; font-family:inherit; letter-spacing:.1em; cursor:pointer; }
