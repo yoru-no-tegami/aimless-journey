@@ -526,3 +526,5 @@ html{ scroll-behavior:auto !important; }
 
 h2.sec{ margin-top:64px !important; }
 .panel > h2.sec:first-child{ margin-top:24px !important; }
+
+.work{ border:1px solid #f3e6ea; border-radius:14px; background:#fff; box-shadow:0 6px 20px rgba(185,138,148,.16); margin:12px 0; }
