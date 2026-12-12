@@ -501,3 +501,6 @@ html{ scroll-behavior:auto !important; }
 
 #dtabs{ grid-template-columns:repeat(4,1fr); }
 #dtabs button{ font-size:12px; letter-spacing:.04em; padding:12px 2px 14px; white-space:nowrap; }
+
+#dtabs button{ color:#a08a90; }
+#dtabs button.now{ color:var(--rose-deep); font-weight:700; transform:scale(1.08); text-shadow:0 0 12px rgba(217,160,175,.8); }
