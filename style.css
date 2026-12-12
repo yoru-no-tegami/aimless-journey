@@ -437,3 +437,13 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 #ptabs .step-arrow{ color:var(--rose); font-size:13px; }
 
 #ptabs button.next{ border-color:rgba(185,138,148,.75); box-shadow:0 0 20px rgba(185,138,148,.65), 0 2px 8px rgba(160,106,118,.16); }
+
+#ptabs{ gap:6px; }
+#ptabs button{ border:none; background:transparent; box-shadow:none; padding:10px 8px 12px; font-size:15px; letter-spacing:.14em; position:relative; }
+#ptabs button::after{ content:''; position:absolute; left:18%; right:18%; bottom:4px; height:1px; background:transparent; transition:background .7s; }
+#ptabs button.now{ background:transparent; box-shadow:none; color:var(--rose-deep); }
+#ptabs button.now::after{ background:var(--rose-deep); }
+#ptabs button.next{ box-shadow:none; border:none; color:#6d565c; }
+#ptabs .step-num{ background:transparent; color:var(--rose); font-size:11px; width:auto; height:auto; margin-right:5px; }
+#ptabs button.now .step-num{ background:transparent; color:var(--rose-deep); }
+#ptabs .step-arrow{ color:#d8c2c8; font-size:11px; }
