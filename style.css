@@ -475,3 +475,6 @@ h2.sec{ margin-top:64px; }
 .char-divider::before,.char-divider::after{ content:''; flex:1; height:1px; background:linear-gradient(to right, transparent, #e3cdd2, transparent); }
 .sub-label{ margin-top:44px; }
 h2.sec{ margin-top:72px; }
+
+.sub-label{ margin:56px 0 16px !important; }
+h2.sec{ margin-top:88px !important; }
