@@ -498,3 +498,6 @@ html{ scroll-behavior:auto !important; }
 #dtabs button::after{ content:''; position:absolute; left:24%; right:24%; bottom:6px; height:1px; background:transparent; }
 #dtabs button.now{ background:transparent; box-shadow:none; color:var(--rose-deep); }
 #dtabs button.now::after{ background:var(--rose-deep); }
+
+#dtabs{ grid-template-columns:repeat(4,1fr); }
+#dtabs button{ font-size:12px; letter-spacing:.04em; padding:12px 2px 14px; white-space:nowrap; }
