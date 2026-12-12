@@ -504,3 +504,5 @@ html{ scroll-behavior:auto !important; }
 
 #dtabs button{ color:#a08a90; }
 #dtabs button.now{ color:var(--rose-deep); font-weight:700; transform:scale(1.08); text-shadow:0 0 12px rgba(217,160,175,.8); }
+
+.card.rv,.tpl-body,.tpl-head{ opacity:1 !important; transform:none !important; transition:none !important; animation:none !important; }
