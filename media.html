@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=218">
-<script src="common.js?v=218"></script>
+<link rel="stylesheet" href="style.css?v=219">
+<script src="common.js?v=219"></script>
 </head>
 <body>
 <div class="wrap">
@@ -170,7 +170,7 @@ function renderViewer() {
   }).join('');
   box.scrollTop = 0;
   loadFullFor(g.items.map(function (it) { return it.src.split('/').pop(); }));
-  box.classList.toggle('fit', !cur.showLink && g.items.length === 1);
+  box.classList.add('fit');
   var capEl = document.getElementById('mcap');
   capEl.style.display = cur.showLink ? '' : 'none';
   capEl.textContent = g.cap || '';
