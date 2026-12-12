@@ -461,3 +461,12 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 .mview-hint{ bottom:auto; top:46%; }
 .grid .cell{ background-size:contain; background-repeat:no-repeat; }
 .mview-imgs.fit{ display:block; overflow-y:auto; }
+
+.grid .cell{ background-size:cover; }
+.mview-imgs .mslide{ padding:16px; box-sizing:border-box; }
+.mview-imgs .mslide .mview-img{ max-height:calc(100% - 4px); max-width:calc(100% - 4px); }
+.work{ padding:10px 15px; margin:8px 0; line-height:1.6; }
+.work .hint{ margin-top:4px; }
+.work .desc{ line-height:1.6; }
+h2.sec{ margin-top:64px; }
+.char-icon{ margin-top:56px; }
