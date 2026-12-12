@@ -223,3 +223,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (dy >= TH && window.scrollY <= 0 && !modalOpen()) location.reload();
   });
 })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  var strip = document.createElement('div');
+  strip.style.cssText = 'position:fixed;top:0;left:0;right:0;height:26px;z-index:60;';
+  strip.addEventListener('click', function () { window.scrollTo({top:0, behavior:'smooth'}); });
+  document.body.appendChild(strip);
+});
