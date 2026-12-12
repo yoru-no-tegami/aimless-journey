@@ -455,3 +455,9 @@ div[id^="sec-"] .card > p:first-child::after{ content:' ⟡'; font-size:11px; co
 
 .mview-hint{ position:absolute; left:50%; bottom:86px; transform:translateX(-50%); background:rgba(74,52,54,.45); color:#fff; font-size:12px; letter-spacing:.12em; padding:6px 16px; border-radius:999px; pointer-events:none; opacity:0; transition:opacity .8s; z-index:5; }
 .mview-hint.show{ opacity:1; }
+
+.wrap{ padding:0 38px 160px; }
+.reader-body{ padding:0 10px; }
+.mview-hint{ bottom:auto; top:46%; }
+.grid .cell{ background-size:contain; background-repeat:no-repeat; }
+.mview-imgs.fit{ display:block; overflow-y:auto; }
