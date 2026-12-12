@@ -491,3 +491,5 @@ h2.sec{ margin-top:88px !important; }
 
 *:not(.char-icon){ transition-duration:1.1s !important; }
 .panel,.work,.card,.grid .cell,.reader-box,.mview-box,.rv{ animation-duration:1.1s !important; }
+
+html{ scroll-behavior:auto !important; }
