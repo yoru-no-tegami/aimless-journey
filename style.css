@@ -506,3 +506,6 @@ html{ scroll-behavior:auto !important; }
 #dtabs button.now{ color:var(--rose-deep); font-weight:700; transform:scale(1.08); text-shadow:0 0 12px rgba(217,160,175,.8); }
 
 .card.rv,.tpl-body,.tpl-head{ opacity:1 !important; transform:none !important; transition:none !important; animation:none !important; }
+
+.tpl-body.open{ animation:softfade .5s ease both; }
+@keyframes softfade{ from{ opacity:.35;} to{ opacity:1;} }
