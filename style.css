@@ -529,3 +529,6 @@ h2.sec{ margin-top:64px !important; }
 
 .work{ border:1px solid #f3e6ea; border-radius:14px; background:#fff; box-shadow:0 6px 20px rgba(185,138,148,.16); margin:12px 0; }
 .ess-note{ font-size:11px; color:#b08a94; letter-spacing:.1em; }
+
+nav.main a{ transition:transform .35s ease, box-shadow .35s ease, background .35s ease; }
+nav.main a:active{ transform:scale(.94); box-shadow:0 0 18px rgba(185,138,148,.65); }
