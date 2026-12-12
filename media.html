@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=219">
-<script src="common.js?v=219"></script>
+<link rel="stylesheet" href="style.css?v=220">
+<script src="common.js?v=220"></script>
 </head>
 <body>
 <div class="wrap">
@@ -42,7 +42,7 @@
     <div class="mview-box">
       <button type="button" class="mview-close" id="mview-close" aria-label="閉じる">×</button>
       <div class="mview-imgs" id="mimgs"></div>
-      <span class="mview-count" id="mcount" hidden></span>
+      <span class="mview-count" id="mcount" hidden></span><span class="mview-hint" id="mhint">↓ スライド</span>
       <button type="button" class="mview-nav prev" id="mprev" aria-label="前へ">‹</button>
       <button type="button" class="mview-nav next" id="mnext" aria-label="次へ">›</button>
       <p class="mview-cap" id="mcap"></p>
@@ -189,6 +189,11 @@ function openViewer(groups, i, showLink) {
   cur.groups = groups; cur.i = i; cur.showLink = showLink;
   renderViewer();
   document.getElementById('mview').hidden = false;
+  var hint = document.getElementById('mhint');
+  if (cur.groups[cur.i] && cur.groups[cur.i].items.length > 1) {
+    hint.classList.add('show');
+    setTimeout(function () { hint.classList.remove('show'); }, 2200);
+  } else { hint.classList.remove('show'); }
   document.body.style.overflow = 'hidden';
 }
 function stepViewer(d) {
@@ -214,12 +219,14 @@ document.getElementById('mview-close').addEventListener('click', closeViewer);
 document.getElementById('mback').addEventListener('click', closeViewer);
 document.getElementById('mprev').addEventListener('click', function () { stepViewer(-1); });
 document.getElementById('mnext').addEventListener('click', function () { stepViewer(1); });
-var touchX = null;
-document.getElementById('mimgs').addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+var touchX = null, touchY = null;
+document.getElementById('mimgs').addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; touchY = e.changedTouches[0].clientY; }, { passive: true });
 document.getElementById('mimgs').addEventListener('touchend', function (e) {
   if (touchX === null) return;
-  var dx = e.changedTouches[0].clientX - touchX; touchX = null;
-  if (Math.abs(dx) > 42) stepViewer(dx < 0 ? 1 : -1);
+  var dx = e.changedTouches[0].clientX - touchX;
+  var dy = e.changedTouches[0].clientY - touchY;
+  touchX = null; touchY = null;
+  if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.5) stepViewer(dx < 0 ? 1 : -1);
 }, { passive: true });
 var ILLUST_GROUPS = toGroups(ITEMS, false);
 ILLUST_GROUPS = ILLUST_GROUPS.filter(function (g) { return !g.kote; }).concat(ILLUST_GROUPS.filter(function (g) { return g.kote; }));
