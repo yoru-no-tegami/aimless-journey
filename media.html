@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=231">
-<script src="common.js?v=231"></script>
+<link rel="stylesheet" href="style.css?v=232">
+<script src="common.js?v=232"></script>
 </head>
 <body>
 <div class="wrap">
@@ -188,7 +188,8 @@ function openViewer(groups, i, showLink) {
   renderViewer();
   document.getElementById('mview').hidden = false;
   var hint = document.getElementById('mhint');
-  if (cur.groups[cur.i] && cur.groups[cur.i].items.length > 1) {
+  if (cur.groups[cur.i] && cur.groups[cur.i].items.length > 1 && !sessionStorage.getItem('slide-hint')) {
+    sessionStorage.setItem('slide-hint', '1');
     hint.classList.add('show');
     setTimeout(function () { hint.classList.remove('show'); }, 2200);
   } else { hint.classList.remove('show'); }
