@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Start here — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=215">
-<script src="common.js?v=215"></script>
+<link rel="stylesheet" href="style.css?v=216">
+<script src="common.js?v=216"></script>
 </head>
 <body>
 <div class="wrap">
@@ -137,7 +137,11 @@
 (function () {
   var tabs = document.getElementById('ptabs');
   function show(k) {
-    tabs.querySelectorAll('button').forEach(function (x) { x.classList.toggle('now', x.dataset.sec === k); });
+    var order = ['top', 'about', 'character'];
+    tabs.querySelectorAll('button').forEach(function (x) {
+      x.classList.toggle('now', x.dataset.sec === k);
+      x.classList.toggle('next', order.indexOf(x.dataset.sec) === order.indexOf(k) + 1);
+    });
     ['top', 'about', 'character'].forEach(function (id) {
       document.getElementById('panel-' + id).hidden = id !== k;
     });
