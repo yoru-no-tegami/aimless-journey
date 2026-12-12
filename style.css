@@ -535,3 +535,5 @@ nav.main a:active{ transform:scale(.94); box-shadow:0 0 18px rgba(185,138,148,.6
 
 .work{ border:none; border-left:2px solid rgba(185,138,148,.55); border-radius:0 14px 14px 0; background:linear-gradient(90deg, rgba(246,238,238,.85), rgba(255,255,255,0)); box-shadow:none; padding:16px 14px; margin:10px 0; }
 .work h3{ font-size:15px; letter-spacing:.1em; }
+
+.gate-box input{ width:72%; display:block; margin-left:auto; margin-right:auto; }
