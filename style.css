@@ -592,3 +592,15 @@ body.db-page nav.main a.now{ background:rgba(246,238,238,.9); border-color:rgba(
 /* Database下ボタン: 前後まったく同じ大きさ・改行なし・さらに小さく */
 .db-next{ gap:8px; }
 .db-next button, .db-next a{ flex:0 0 156px; width:156px; height:34px; box-sizing:border-box; padding:0 8px; font-size:11.5px; letter-spacing:.04em; white-space:nowrap; }
+
+/* Database 4タブを下へ: 薄い下バーのすぐ上に固定・濃く読みやすく */
+#dtabs{ position:fixed; left:0; right:0; bottom:calc(41px + env(safe-area-inset-bottom)); top:auto; z-index:49; display:grid; grid-template-columns:repeat(4,1fr); gap:2px; padding:5px 12px 7px; background:rgba(255,253,253,.96); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:none; border-top:1px solid #eedfe2; box-shadow:0 -6px 24px rgba(160,106,118,.08); }
+#dtabs button{ border:none; background:transparent; box-shadow:none; padding:9px 2px 11px; font-size:12px; letter-spacing:.03em; white-space:nowrap; color:#6d4a54; font-weight:600; position:relative; }
+#dtabs button::after{ content:''; position:absolute; left:22%; right:22%; bottom:4px; height:2px; background:transparent; }
+#dtabs button.now{ color:var(--rose-deep); font-weight:700; transform:none; text-shadow:0 0 12px rgba(217,160,175,.8); }
+#dtabs button.now::after{ background:var(--rose-deep); }
+body.db-page .wrap{ padding-bottom:210px; }
+body.db-page .db-next{ margin-bottom:28px; }
+body.db-page .tpl-head.open{ top:8px; }
+body.db-page .cmp-names{ top:60px; }
+body.db-page .cmp-names.um-names{ top:8px; }

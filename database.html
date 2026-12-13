@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Database — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=273">
-<script src="common.js?v=273"></script>
+<link rel="stylesheet" href="style.css?v=274">
+<script src="common.js?v=274"></script>
 </head>
 <body class="db-page">
 <div class="wrap">
@@ -190,8 +190,8 @@ document.querySelectorAll('.tpl-head').forEach(function (h) {
     h.classList.toggle('open', open);
     if (!open) {
       var after = h.getBoundingClientRect().top;
-      if (after < 100) {
-        window.scrollTo({ top: Math.max(0, window.scrollY + after - 150), behavior: 'smooth' });
+      if (after < 30) {
+        window.scrollTo({ top: Math.max(0, window.scrollY + after - 48), behavior: 'smooth' });
       }
     }
   });
