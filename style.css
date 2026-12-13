@@ -703,3 +703,11 @@ nav.main a{ transition:transform .45s ease-out,opacity .45s ease-out !important;
 nav.main a:active,nav.main a.pressing{ transform:scale(.97) !important; opacity:.82; box-shadow:none !important; }
 .work::before{ content:""; left:25px; top:18px; width:7px; height:36px; background:radial-gradient(circle at 50% 50%, rgba(185,138,148,.65) 0 2.5px, transparent 3px),linear-gradient(to right, transparent 3px, rgba(185,138,148,.5) 3px, rgba(185,138,148,.5) 4px, transparent 4px); -webkit-mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent); mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent); }
 .db-fade{ animation:fadeup 1.1s ease both; }
+
+/* v288 pen ornament, fluffy nav text */
+.work::before{ content:"✒︎"; left:20px; top:20px; width:auto; height:auto; background:none; -webkit-mask-image:none; mask-image:none; font-size:15px; line-height:1; color:var(--rose,#b98a94); opacity:.85; }
+nav.main a{ transition:none !important; }
+nav.main a:active,nav.main a.pressing{ transform:none !important; opacity:1; box-shadow:none !important; background:transparent !important; }
+nav.main a .en,nav.main a .jp{ transition:transform .65s cubic-bezier(.22,.9,.32,1),opacity .65s ease; transform-origin:center; will-change:transform; }
+nav.main a:active .en,nav.main a.pressing .en{ transform:translateY(-2px) scale(1.14); }
+nav.main a:active .jp,nav.main a.pressing .jp{ transform:translateY(-1px) scale(1.1); opacity:.9; }
