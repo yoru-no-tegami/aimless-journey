@@ -236,16 +236,12 @@ document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('nav.main a').forEach(function(a){
   var go=false;
   function press(){a.classList.add('pressing');}
-  function release(){setTimeout(function(){a.classList.remove('pressing');},750);}
+  function release(){setTimeout(function(){a.classList.remove('pressing');},180);}
   a.addEventListener('pointerdown',press,{passive:true});
   a.addEventListener('touchstart',press,{passive:true});
   a.addEventListener('pointerup',release,{passive:true});
   a.addEventListener('pointercancel',release,{passive:true});
   a.addEventListener('touchend',release,{passive:true});
-  a.addEventListener('click',function(e){
-   if(go||a.classList.contains('now'))return;
-   e.preventDefault();press();
-   setTimeout(function(){go=true;location.href=a.href;},430);
-  });
+  a.addEventListener('click',press,{passive:true});
  });
 });
