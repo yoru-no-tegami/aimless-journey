@@ -655,3 +655,6 @@ body.db-page .cmp-names{ top:60px; }
 body.db-page .cmp-names.um-names{ top:8px; }
 #bgm-btn{ bottom:calc(66px + env(safe-area-inset-bottom)) !important; }
 body.db-page #bgm-btn{ bottom:calc(112px + env(safe-area-inset-bottom)) !important; }
+
+/* bgm button back to top-right v278 */
+#bgm-btn,body.db-page #bgm-btn{ top:12px !important; bottom:auto !important; right:12px !important; }
