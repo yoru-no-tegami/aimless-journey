@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('nav.main a').forEach(function(a){
   var go=false;
   function press(){a.classList.add('pressing');}
-  function release(){setTimeout(function(){a.classList.remove('pressing');},450);}
+  function release(){setTimeout(function(){a.classList.remove('pressing');},750);}
   a.addEventListener('pointerdown',press,{passive:true});
   a.addEventListener('touchstart',press,{passive:true});
   a.addEventListener('pointerup',release,{passive:true});
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded',function(){
   a.addEventListener('click',function(e){
    if(go||a.classList.contains('now'))return;
    e.preventDefault();press();
-   setTimeout(function(){go=true;location.href=a.href;},280);
+   setTimeout(function(){go=true;location.href=a.href;},430);
   });
  });
 });
