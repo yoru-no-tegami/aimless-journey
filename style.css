@@ -569,3 +569,11 @@ body.db-page nav.main a.now{ background:rgba(246,238,238,.9); border-color:rgba(
 .db-next .go{ background:var(--rose-soft); border:1px solid rgba(185,138,148,.65); color:var(--rose-deep); box-shadow:0 6px 20px rgba(185,138,148,.18); }
 .db-next .back{ background:#fff; border:1px solid #e8d5da; color:var(--rose-deep); box-shadow:0 4px 16px rgba(185,138,148,.10); }
 .db-next button:active, .db-next a:active{ transform:scale(.96); }
+
+/* Database下ボタン: コンパクト綺麗め+他と同様のモーション */
+.db-next{ gap:10px; margin:36px auto 92px; max-width:430px; animation:fadeup 1.1s ease both; }
+.db-next button, .db-next a{ padding:9px 14px; font-size:12.5px; font-weight:600; letter-spacing:.07em; line-height:1.35; color:var(--rose-deep); transition:transform 1.1s cubic-bezier(.22,.9,.32,1), box-shadow 1.1s ease, background 1.1s ease, border-color 1.1s ease; }
+.db-next .go{ box-shadow:0 3px 12px rgba(185,138,148,.16); }
+.db-next .back{ box-shadow:0 2px 8px rgba(185,138,148,.08); }
+.db-next button:hover, .db-next a:hover{ transform:translateY(-2px); box-shadow:0 0 18px rgba(185,138,148,.45), 0 6px 16px rgba(160,106,118,.14); }
+.db-next button:active, .db-next a:active{ transform:scale(.94); box-shadow:0 0 22px rgba(185,138,148,.6), 0 2px 8px rgba(160,106,118,.16); }
