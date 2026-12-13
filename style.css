@@ -689,3 +689,11 @@ body.db-page .wrap{ padding-bottom:185px; }
 nav.main a{ transition:transform .45s cubic-bezier(.22,.9,.32,1),box-shadow .45s ease,background .45s ease,color .45s ease !important; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 nav.main a:active,nav.main a.pressing{ transform:scale(.92) !important; box-shadow:0 0 24px rgba(185,138,148,.75),inset 0 0 0 1px rgba(185,138,148,.55) !important; background:rgba(246,238,238,.98) !important; }
 nav.main a.pressing .en{ color:var(--rose-deep,#8e4a5b) !important; }
+
+/* Short stories list v284 */
+#works{ counter-reset:work; padding:4px 0 10px; }
+.work{ counter-increment:work; position:relative; border:1px solid rgba(232,213,218,.9) !important; border-left:1px solid rgba(232,213,218,.9) !important; border-radius:18px !important; background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(246,238,238,.55)) !important; box-shadow:0 8px 26px rgba(142,74,91,.08),inset 0 1px 0 rgba(255,255,255,.95) !important; padding:18px 44px 16px 58px !important; margin:12px 0 !important; }
+.work::before{ content:counter(work,decimal-leading-zero); position:absolute; left:18px; top:20px; font-family:"Cormorant Garamond",serif; font-size:13px; letter-spacing:.12em; color:var(--rose,#b98a94); }
+.work::after{ content:"›"; position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:20px; color:#c4a3ab; }
+.work h3{ font-size:15.5px !important; letter-spacing:.08em; color:#4a3436; margin:0 0 5px !important; line-height:1.55; }
+.work .desc{ font-size:12px; line-height:1.75; color:#8d747c; letter-spacing:.04em; }
