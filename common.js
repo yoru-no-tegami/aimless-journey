@@ -230,3 +230,22 @@ document.addEventListener('DOMContentLoaded', function () {
   strip.addEventListener('click', function () { window.scrollTo({top:0, behavior:'smooth'}); });
   document.body.appendChild(strip);
 });
+
+/* bottom nav press motion: show before navigation */
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('nav.main a').forEach(function(a){
+  var go=false;
+  function press(){a.classList.add('pressing');}
+  function release(){setTimeout(function(){a.classList.remove('pressing');},450);}
+  a.addEventListener('pointerdown',press,{passive:true});
+  a.addEventListener('touchstart',press,{passive:true});
+  a.addEventListener('pointerup',release,{passive:true});
+  a.addEventListener('pointercancel',release,{passive:true});
+  a.addEventListener('touchend',release,{passive:true});
+  a.addEventListener('click',function(e){
+   if(go||a.classList.contains('now'))return;
+   e.preventDefault();press();
+   setTimeout(function(){go=true;location.href=a.href;},280);
+  });
+ });
+});
