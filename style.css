@@ -779,3 +779,6 @@ header.site .title,body.db-page header.site .title{ font-family:"Cormorant Garam
 /* v310 bubble tail: outline only, no white patch over content */
 #dtabs{ bottom:calc(64px + env(safe-area-inset-bottom)); }
 #dtabs::after{ width:11px; height:11px; bottom:-6px; left:calc(37.5vw - 20px); background:transparent; border-right:1px solid rgba(185,138,148,.75); border-bottom:1px solid rgba(185,138,148,.75); box-shadow:none; }
+
+/* v312 bottom nav active first-letter drop cap */
+nav.main a.now .en::first-letter{ font-size:1.45em; line-height:.9; color:var(--rose-deep,#8e4a5b); letter-spacing:0; }
