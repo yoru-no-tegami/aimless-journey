@@ -258,6 +258,6 @@ document.addEventListener('DOMContentLoaded',function(){
  b.setAttribute('aria-label','\u30c8\u30c3\u30d7\u306b\u623b\u308b');
  b.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
  document.body.appendChild(b);
- function onScroll(){ b.classList.toggle('show', window.scrollY>600 && document.body.style.overflow!=='hidden'); }
+ function onScroll(){ b.classList.toggle('show', window.scrollY>200 && document.body.style.overflow!=='hidden'); }
  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 });
