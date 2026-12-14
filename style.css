@@ -733,3 +733,9 @@ nav.main a:active,nav.main a.pressing{ transform:translateY(1px) scale(.94) !imp
 /* SS ornament combination: pencil + sparkle */
 .work::before{ content:"\270E\FE0E"; }
 .work h3::before{ content:"\27E1.\00B7"; position:absolute; left:34px; top:13px; font-size:8px; line-height:1; letter-spacing:0; color:var(--rose,#b98a94); opacity:.75; font-family:"Shippori Mincho",serif; pointer-events:none; }
+
+/* v299 Short stories oldest-first numbers */
+.work{ padding-left:72px !important; }
+.work-no{ position:absolute; left:15px; top:15px; width:38px; text-align:center; font-family:"Cormorant Garamond",serif; font-size:22px; font-weight:500; line-height:1; letter-spacing:.08em; color:var(--rose-deep,#8e4a5b); }
+.work::before{ left:25px; top:43px; font-size:11px; opacity:.72; }
+.work h3::before{ left:37px; top:40px; font-size:7px; opacity:.65; }
