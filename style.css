@@ -730,6 +730,6 @@ nav.main a:active .en,nav.main a.pressing .en,nav.main a:active .jp,nav.main a.p
 nav.main a{ transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease,background-color .55s ease !important; }
 nav.main a:active,nav.main a.pressing{ transform:translateY(1px) scale(.94) !important; opacity:.9; }
 
-/* SS ornament combination: pencil + tiny heart */
+/* SS ornament combination: pencil + sparkle */
 .work::before{ content:"\270E\FE0E"; }
-.work h3::before{ content:"\2661"; position:absolute; left:35px; top:15px; font-size:8px; line-height:1; color:var(--rose,#b98a94); opacity:.75; font-family:"Shippori Mincho",serif; pointer-events:none; }
+.work h3::before{ content:"\27E1.\00B7"; position:absolute; left:34px; top:13px; font-size:8px; line-height:1; letter-spacing:0; color:var(--rose,#b98a94); opacity:.75; font-family:"Shippori Mincho",serif; pointer-events:none; }
