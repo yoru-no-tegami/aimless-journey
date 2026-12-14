@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=305">
-<script src="common.js?v=305"></script>
+<link rel="stylesheet" href="style.css?v=306">
+<script src="common.js?v=306"></script>
 </head>
 <body>
 <div class="wrap">
@@ -212,7 +212,7 @@ function openViewer(groups, i, showLink) {
   cur.groups = groups; cur.i = i; cur.showLink = showLink;
   cur.koteRevealed = true;
   renderViewer();
-  document.getElementById('mview').hidden = false;
+  document.getElementById('mview').classList.remove('closing'); document.getElementById('mview').hidden = false;
   document.body.style.overflow = 'hidden';
 }
 function stepViewer(d) {
@@ -221,8 +221,10 @@ function stepViewer(d) {
   cur.i = n; cur.koteRevealed = false; renderViewer();
 }
 function closeViewer() {
-  document.getElementById('mview').hidden = true;
-  document.body.style.overflow = '';
+  var v = document.getElementById('mview');
+  if (v.hidden || v.classList.contains('closing')) return;
+  v.classList.add('closing');
+  setTimeout(function () { v.hidden = true; v.classList.remove('closing'); document.body.style.overflow = ''; }, 650);
 }
 document.getElementById('mimgs').addEventListener('scroll', function () {
   var g = cur.groups[cur.i]; if (!g || g.items.length < 2) return;

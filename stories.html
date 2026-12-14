@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Short stories — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=305">
-<script src="common.js?v=305"></script>
+<link rel="stylesheet" href="style.css?v=306">
+<script src="common.js?v=306"></script>
 </head>
 <body>
 <div class="wrap">
@@ -79,7 +79,7 @@ function openReader(i) {
   });
   if (w.post) rp += '<a class="btn" href="' + w.post + '" target="_blank" rel="noopener">Twitterで見る</a>';
   document.getElementById('readerPost').innerHTML = rp;
-  document.getElementById('reader').hidden = false;
+  document.getElementById('reader').classList.remove('closing'); document.getElementById('reader').hidden = false;
   document.getElementById('readerScroll').scrollTop = 0;
   document.body.style.overflow = 'hidden';
 }
@@ -99,8 +99,10 @@ rbox.addEventListener('touchend', function (e) {
   if (Math.abs(dx) > 42) stepWork(dx < 0 ? 1 : -1);
 }, { passive: true });
 function closeReader() {
-  document.getElementById('reader').hidden = true;
-  document.body.style.overflow = '';
+  var r = document.getElementById('reader');
+  if (r.hidden || r.classList.contains('closing')) return;
+  r.classList.add('closing');
+  setTimeout(function () { r.hidden = true; r.classList.remove('closing'); document.body.style.overflow = ''; }, 650);
 }
 renderWorks(window.STORIES_DATA);
 </script>
