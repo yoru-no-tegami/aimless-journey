@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=306">
-<script src="common.js?v=306"></script>
+<link rel="stylesheet" href="style.css?v=307">
+<script src="common.js?v=307"></script>
 </head>
 <body>
 <div class="wrap">
@@ -182,10 +182,15 @@ var cur = { groups: [], i: 0, showLink: false, koteRevealed: false };
 function renderViewer() {
   var g = cur.groups[cur.i];
   var box = document.getElementById('mimgs');
+  // コテ同は画像を入れる前に必ずモザイク状態にする（一瞬でも素の画像を見せない）
+  var veiled = !!g.kote && !cur.koteRevealed;
+  box.classList.toggle('kote-veiled', veiled);
+  document.getElementById('mkoteveil').hidden = !veiled;
   box.innerHTML = g.items.map(function (it) {
     var key = it.src.split('/').pop();
     var src = (window.MEDIA_IMG && window.MEDIA_IMG[key]) || (window.MEDIA_THUMB && window.MEDIA_THUMB[key]) || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
-    return '<div class="mslide"><img class="mview-img protected" data-key="' + key + '" src="' + src + '" alt=""></div>';
+    var veilAttr = veiled ? ' style="filter:blur(16px) saturate(.85);transform:scale(1.06)"' : '';
+    return '<div class="mslide"><img class="mview-img protected' + (veiled ? ' kote-blur' : '') + '" data-key="' + key + '" src="' + src + '" alt=""' + veilAttr + '></div>';
   }).join('');
   box.scrollTop = 0;
   loadFullFor(g.items.map(function (it) { return it.src.split('/').pop(); }));
@@ -201,9 +206,6 @@ function renderViewer() {
   if (!cur.showLink && g.items[0].post) { plink.href = g.items[0].post; plink.textContent = g.work ? 'ツイートで読む' : '投稿を見る'; plink.style.display = ''; } else { plink.style.display = 'none'; }
   var cnt = document.getElementById('mcount');
   if (g.items.length > 1) { cnt.hidden = false; cnt.textContent = '1 / ' + g.items.length; } else { cnt.hidden = true; }
-  var veiled = !!g.kote && !cur.koteRevealed;
-  box.classList.toggle('kote-veiled', veiled);
-  document.getElementById('mkoteveil').hidden = !veiled;
   document.getElementById('mhint').hidden = g.items.length < 2;
   document.getElementById('mprev').classList.toggle('off', cur.i <= 0);
   document.getElementById('mnext').classList.toggle('off', cur.i >= cur.groups.length - 1);

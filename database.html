@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Database — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=306">
-<script src="common.js?v=306"></script>
+<link rel="stylesheet" href="style.css?v=307">
+<script src="common.js?v=307"></script>
 </head>
 <body class="db-page">
 <div class="wrap">
@@ -188,6 +188,12 @@ document.querySelectorAll('.tpl-head').forEach(function (h) {
     var before = h.getBoundingClientRect().top;
     var open = body.classList.toggle('open');
     h.classList.toggle('open', open);
+    if (open) {
+      // 開いた項目の見出しが画面の一番上に来るよう移動（手でスクロールしなくて済むように）
+      requestAnimationFrame(function () {
+        window.scrollTo({ top: Math.max(0, window.scrollY + h.getBoundingClientRect().top - 8), behavior: 'smooth' });
+      });
+    }
     if (!open) {
       var after = h.getBoundingClientRect().top;
       if (after < 30) {
