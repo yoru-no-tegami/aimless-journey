@@ -771,3 +771,7 @@ header.site .title,body.db-page header.site .title{ font-family:"Cormorant Garam
 
 /* v307 kote mosaic before paint + db accordion to top */
 .mview-img.kote-blur{ filter:blur(16px) saturate(.85); transform:scale(1.06); }
+
+/* v309 Database subtab speech-bubble tail toward Database tab */
+#dtabs{ overflow:visible; }
+#dtabs::after{ content:''; position:absolute; left:calc(37.5vw - 21px); bottom:-7px; width:13px; height:13px; background:rgba(255,253,253,.96); border-right:1px solid rgba(232,213,218,.9); border-bottom:1px solid rgba(232,213,218,.9); border-bottom-right-radius:3px; transform:rotate(45deg); box-shadow:4px 4px 10px rgba(142,74,91,.08); pointer-events:none; }
