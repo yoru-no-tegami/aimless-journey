@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=304">
-<script src="common.js?v=304"></script>
+<link rel="stylesheet" href="style.css?v=305">
+<script src="common.js?v=305"></script>
 </head>
 <body>
 <div class="wrap">
@@ -59,7 +59,26 @@ document.getElementById('mtabs').addEventListener('click', function (e) {
   document.getElementById('sec-illust').hidden = b.dataset.sec !== 'illust';
   document.getElementById('sec-template').hidden = b.dataset.sec !== 'template';
   var shown = document.getElementById('sec-' + b.dataset.sec);
-  shown.classList.remove('sec-fade'); void shown.offsetWidth; shown.classList.add('sec-fade');
+  // 初めて開いた時と同じ、画像ごとの時間差ふわっと表示をやり直す
+  var cells = shown.querySelectorAll('.grid .cell');
+  cells.forEach(function (c, i) {
+    c.classList.add('rv'); c.classList.remove('in');
+    c.style.transitionDelay = Math.min(i, 11) * 65 + 'ms';
+  });
+  void shown.offsetWidth;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in'); io.unobserve(en.target);
+          setTimeout(function () { en.target.style.transitionDelay = ''; }, 1000);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
+    cells.forEach(function (c) { io.observe(c); });
+  } else {
+    cells.forEach(function (c) { c.classList.add('in'); });
+  }
 });
 var ITEMS = [
   { src: 'images/media/ill-20251016-01.jpg', cap: '作ってもらったローディング画面可愛すぎるのでヘッダーにする！！🐍🐇.⋆⟡', post: 'https://x.com/akibi_n/status/1978877162280358014' },
