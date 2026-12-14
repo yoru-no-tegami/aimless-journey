@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Database — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=302">
-<script src="common.js?v=302"></script>
+<link rel="stylesheet" href="style.css?v=303">
+<script src="common.js?v=303"></script>
 </head>
 <body class="db-page">
 <div class="wrap">
@@ -195,6 +195,16 @@ document.querySelectorAll('.tpl-head').forEach(function (h) {
       }
     }
   });
+});
+document.querySelectorAll('.tpl-body').forEach(function (body) {
+  var cb = document.createElement('button');
+  cb.type = 'button'; cb.className = 'tpl-close'; cb.textContent = '閉じる';
+  cb.addEventListener('click', function () {
+    var h = body.previousElementSibling;
+    body.classList.remove('open');
+    if (h) { h.classList.remove('open'); window.scrollTo({ top: Math.max(0, window.scrollY + h.getBoundingClientRect().top - 48), behavior: 'smooth' }); }
+  });
+  body.appendChild(cb);
 });
 document.querySelectorAll('.tpl-toc a').forEach(function (a) {
   a.addEventListener('click', function () {

@@ -245,3 +245,14 @@ document.addEventListener('DOMContentLoaded',function(){
   a.addEventListener('click',press,{passive:true});
  });
 });
+
+/* back to top button */
+document.addEventListener('DOMContentLoaded',function(){
+ if(/index\.html$|\/$/.test(location.pathname)) return;
+ var b=document.createElement('button'); b.type='button'; b.id='to-top'; b.textContent='\u2191';
+ b.setAttribute('aria-label','\u30c8\u30c3\u30d7\u306b\u623b\u308b');
+ b.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+ document.body.appendChild(b);
+ function onScroll(){ b.classList.toggle('show', window.scrollY>600 && document.body.style.overflow!=='hidden'); }
+ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+});

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Media — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=302">
-<script src="common.js?v=302"></script>
+<link rel="stylesheet" href="style.css?v=303">
+<script src="common.js?v=303"></script>
 </head>
 <body>
 <div class="wrap">
@@ -40,7 +40,7 @@
     <div class="mview-box">
       <button type="button" class="mview-close" id="mview-close" aria-label="閉じる">×</button>
       <div class="mview-imgs" id="mimgs"></div>
-      <span class="mview-count" id="mcount" hidden></span><span class="mview-hint" id="mhint">↓ スライドして見る</span>
+      <span class="mview-count" id="mcount" hidden></span><button type="button" id="mkoteveil" hidden>⟡ コテ同 ⟡　タップで見る</button><p class="mview-scrollnote" id="mhint" hidden>↓ 縦にスクロールすると、つづきの画像が見られます</p>
       <button type="button" class="mview-nav prev" id="mprev" aria-label="前へ">‹</button>
       <button type="button" class="mview-nav next" id="mnext" aria-label="次へ">›</button>
       <p class="mview-cap" id="mcap"></p>
@@ -58,6 +58,8 @@ document.getElementById('mtabs').addEventListener('click', function (e) {
   b.classList.add('now');
   document.getElementById('sec-illust').hidden = b.dataset.sec !== 'illust';
   document.getElementById('sec-template').hidden = b.dataset.sec !== 'template';
+  var shown = document.getElementById('sec-' + b.dataset.sec);
+  shown.classList.remove('sec-fade'); void shown.offsetWidth; shown.classList.add('sec-fade');
 });
 var ITEMS = [
   { src: 'images/media/ill-20251016-01.jpg', cap: '作ってもらったローディング画面可愛すぎるのでヘッダーにする！！🐍🐇.⋆⟡', post: 'https://x.com/akibi_n/status/1978877162280358014' },
@@ -124,8 +126,8 @@ var TEMPLATES = [
   { src: 'images/media/tpl-20260228-01.jpg', cap: '【 Fügung (天の配剤) 】', post: 'https://x.com/akibi_n/status/2027458765608611921', grp: 'g20260228', link: 'https://x.com/akibi_n/status/2027458776266379513' },
   { src: 'images/media/tpl-20260228-02.jpg', cap: '解説✍🏻⋆˙⟡', post: 'https://x.com/akibi_n/status/2027458776266379513', grp: 'g20260228' },
   { src: 'images/media/tpl-20260302-01.jpg', cap: '·.⟡💍 𝐖𝐞𝐝𝐝𝐢𝐧𝐠 𝐓𝐞𝐦𝐩𝐥𝐚𝐭𝐞 𝟐𝟎𝟐𝟔 💐⟡.·', post: 'https://x.com/akibi_n/status/2028436507116392726' },
-  { src: 'images/media/tpl-20260303-01.jpg', cap: '🗣︎ 𝐃𝐈𝐀𝐋𝐎𝐆𝐔𝐄 𝐒𝐇𝐄𝐄𝐓 💬 🐇⋆˙⟡', post: 'https://x.com/akibi_n/status/2028551507785007259' },
-  { src: 'images/media/tpl-20260304-01.jpg', cap: '🗣︎ 𝐃𝐈𝐀𝐋𝐎𝐆𝐔𝐄 𝐒𝐇𝐄𝐄𝐓 💬 🐍⋆˙⟡', post: 'https://x.com/akibi_n/status/2029148700464038313' },
+  { src: 'images/media/tpl-20260303-01.jpg', cap: '🗣︎ 𝐃𝐈𝐀𝐋𝐎𝐆𝐔𝐄 𝐒𝐇𝐄𝐄𝐓 💬 🐇🐍⋆˙⟡', post: 'https://x.com/akibi_n/status/2028551507785007259', grp: 'dialogue' },
+  { src: 'images/media/tpl-20260304-01.jpg', cap: '🗣︎ 𝐃𝐈𝐀𝐋𝐎𝐆𝐔𝐄 𝐒𝐇𝐄𝐄𝐓 💬 🐍⋆˙⟡', post: 'https://x.com/akibi_n/status/2029148700464038313', grp: 'dialogue' },
   { src: 'images/media/tpl-20260418-01.jpg', cap: '深層心理マトリクス𓂃✍︎', post: 'https://x.com/akibi_n/status/2045191318318805472', grp: 'g20260418', link: 'https://x.com/akibi_n/status/2045191560527319210' },
   { src: 'images/media/tpl-20260418-02.jpg', cap: '解説✍🏻', post: 'https://x.com/akibi_n/status/2045191560527319210', grp: 'g20260418' },
   { src: 'images/media/tpl-20260506-01.jpg', cap: '📷 𝐔𝐬𝐠𝐫𝐚𝐦 💭 ̖́-', post: 'https://x.com/akibi_n/status/2051913017475153941' }
@@ -157,7 +159,7 @@ function toGroups(items, groupSamePost) {
   });
   grid.innerHTML = html;
 }
-var cur = { groups: [], i: 0, showLink: false };
+var cur = { groups: [], i: 0, showLink: false, koteRevealed: false };
 function renderViewer() {
   var g = cur.groups[cur.i];
   var box = document.getElementById('mimgs');
@@ -180,25 +182,24 @@ function renderViewer() {
   if (!cur.showLink && g.items[0].post) { plink.href = g.items[0].post; plink.textContent = g.work ? 'ツイートで読む' : '投稿を見る'; plink.style.display = ''; } else { plink.style.display = 'none'; }
   var cnt = document.getElementById('mcount');
   if (g.items.length > 1) { cnt.hidden = false; cnt.textContent = '1 / ' + g.items.length; } else { cnt.hidden = true; }
+  var veiled = !!g.kote && !cur.koteRevealed;
+  box.classList.toggle('kote-veiled', veiled);
+  document.getElementById('mkoteveil').hidden = !veiled;
+  document.getElementById('mhint').hidden = g.items.length < 2;
   document.getElementById('mprev').classList.toggle('off', cur.i <= 0);
   document.getElementById('mnext').classList.toggle('off', cur.i >= cur.groups.length - 1);
 }
 function openViewer(groups, i, showLink) {
   cur.groups = groups; cur.i = i; cur.showLink = showLink;
+  cur.koteRevealed = true;
   renderViewer();
   document.getElementById('mview').hidden = false;
-  var hint = document.getElementById('mhint');
-  if (cur.groups[cur.i] && cur.groups[cur.i].items.length > 1 && !sessionStorage.getItem('slide-hint')) {
-    sessionStorage.setItem('slide-hint', '1');
-    hint.classList.add('show');
-    setTimeout(function () { hint.classList.remove('show'); }, 2200);
-  } else { hint.classList.remove('show'); }
   document.body.style.overflow = 'hidden';
 }
 function stepViewer(d) {
   var n = cur.i + d;
   if (n < 0 || n >= cur.groups.length) return;
-  cur.i = n; renderViewer();
+  cur.i = n; cur.koteRevealed = false; renderViewer();
 }
 function closeViewer() {
   document.getElementById('mview').hidden = true;
@@ -216,6 +217,7 @@ document.getElementById('mimgs').addEventListener('scroll', function () {
 document.getElementById('mview-back').addEventListener('click', closeViewer);
 document.getElementById('mview-close').addEventListener('click', closeViewer);
 document.getElementById('mback').addEventListener('click', closeViewer);
+document.getElementById('mkoteveil').addEventListener('click', function () { cur.koteRevealed = true; renderViewer(); });
 document.getElementById('mprev').addEventListener('click', function () { stepViewer(-1); });
 document.getElementById('mnext').addEventListener('click', function () { stepViewer(1); });
 var touchX = null, touchY = null;
