@@ -719,3 +719,6 @@ nav.main a:active,nav.main a.pressing{ transform:translateY(1px) scale(.965) !im
 nav.main a:active .en,nav.main a.pressing .en,nav.main a:active .jp,nav.main a.pressing .jp{ transform:none !important; opacity:1; }
 /* v290 feather ornament */
 .work::before{ font-size:13px; opacity:.8; }
+/* v291 reader meta separate lines */
+.reader-meta .reader-desc,.reader-meta .reader-date{ display:block; }
+.reader-meta .reader-date{ margin-top:2px; }
