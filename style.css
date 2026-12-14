@@ -757,3 +757,6 @@ body.db-page #to-top{ bottom:calc(140px + env(safe-area-inset-bottom)); }
 .mview-imgs.kote-veiled .mview-img{ filter:blur(16px) saturate(.85); transform:scale(1.06); }
 #mkoteveil{ position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); z-index:6; border:1px solid rgba(185,138,148,.5); border-radius:999px; background:rgba(255,253,253,.92); color:var(--rose-deep,#8e4a5b); padding:10px 24px; font-size:12.5px; font-family:inherit; letter-spacing:.12em; cursor:pointer; box-shadow:0 8px 24px rgba(142,74,91,.18); }
 #mkoteveil[hidden]{ display:none; }
+
+/* v304 unify page titles */
+header.site .title,body.db-page header.site .title{ font-family:"Cormorant Garamond","Shippori Mincho","Hiragino Mincho ProN",serif; font-style:normal; font-size:22px; letter-spacing:.2em; font-weight:600; color:var(--ink,#2b2b2b); }

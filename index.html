@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Entrance</title>
-<link rel="stylesheet" href="style.css?v=303">
+<link rel="stylesheet" href="style.css?v=304">
 <style>
   #wrap { position:fixed; inset:0; overflow:hidden; display:none; background:#fffdfd; }
   #frame { width:100%; height:100%; border:0; display:block; }
@@ -82,6 +82,9 @@ function seekSaved() {
   if (pos > 0 && isFinite(audio.duration) && pos < audio.duration - 1) { try { audio.currentTime = pos; } catch (e) {} }
 }
 var fadeTimer = null;
+    var bgmGen = 0, playPending = false;
+    function cancelFade() { bgmGen++; if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; } }
+    function stopNow() { cancelFade(); playPending = false; try { audio.pause(); } catch (e) {} audio.volume = BASE_VOL; }
 function fadeTo(target, dur, done) {
   if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
   var from = audio.volume, t0 = Date.now();
@@ -96,20 +99,22 @@ function fadeIn() { fadeTo(BASE_VOL, 1400); }
 function fadeOutPause() {
   if (audio.paused) return;
   if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
-  var from = audio.volume, t0 = Date.now(), dur = 1600;
+  var from = audio.volume, t0 = Date.now(), dur = 1600, gen = bgmGen;
   fadeTimer = setInterval(function () {
+    if (gen !== bgmGen) { clearInterval(fadeTimer); fadeTimer = null; return; }
     var k = Math.min(1, (Date.now() - t0) / dur);
     audio.volume = Math.max(0, from * Math.pow(0.001, k));
     if (k >= 1) { clearInterval(fadeTimer); fadeTimer = null; audio.pause(); audio.volume = BASE_VOL; }
   }, 30);
 }
 function tryPlay() {
+  cancelFade(); var gen = bgmGen; playPending = true;
   var wasPaused = audio.paused;
   if (audio.readyState >= 1) seekSaved();
   else audio.addEventListener('loadedmetadata', seekSaved, { once: true });
   if (wasPaused) audio.volume = 0;
   var p = audio.play();
-  if (p && p.then) p.then(function () { fadeIn(); }).catch(function () {});
+  if (p && p.then) p.then(function () { if (gen !== bgmGen || sessionStorage.getItem('bgm') === 'off') { try { audio.pause(); } catch (e) {} return; } playPending = false; fadeIn(); }).catch(function () { if (gen === bgmGen) playPending = false; }); else playPending = false;
 }
 function initPlayer() {
   if (playerReady) return;
@@ -127,8 +132,8 @@ function initPlayer() {
   document.head.appendChild(style);
   function reflect() { btn.classList.toggle('on', !audio.paused); }
   btn.addEventListener('click', function () {
-    if (audio.paused) { sessionStorage.setItem('bgm', 'on'); if (!audio.src) { loadBgm(function () { if (window.BGM_B64 && !audio.src) { setBgmSrc(audio); tryPlay(); } }); } else tryPlay(); }
-    else { fadeOutPause(); sessionStorage.setItem('bgm', 'off'); reflect(); }
+    if (!audio.paused || playPending) { sessionStorage.setItem('bgm', 'off'); stopNow(); btn.classList.remove('on'); }
+    else { sessionStorage.setItem('bgm', 'on'); if (!audio.src) { loadBgm(function () { if (window.BGM_B64 && !audio.src) { setBgmSrc(audio); if (sessionStorage.getItem('bgm') !== 'off') tryPlay(); } }); } else tryPlay(); }
   });
   audio.addEventListener('play', reflect);
   audio.addEventListener('pause', reflect);

@@ -111,6 +111,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     var BASE_VOL = 0.2;
     var fadeTimer = null;
+    var bgmGen = 0, playPending = false;
+    function cancelFade() { bgmGen++; if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; } }
+    function stopNow() { cancelFade(); playPending = false; try { audio.pause(); } catch (e) {} audio.volume = BASE_VOL; }
     function fadeTo(target, dur, done) {
       if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
       var from = audio.volume, t0 = Date.now();
@@ -125,24 +128,26 @@ document.addEventListener('DOMContentLoaded', function () {
     function fadeOutPause() {
       if (audio.paused) return;
       if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
-      var from = audio.volume, t0 = Date.now(), dur = 1600;
+      var from = audio.volume, t0 = Date.now(), dur = 1600, gen = bgmGen;
       fadeTimer = setInterval(function () {
+        if (gen !== bgmGen) { clearInterval(fadeTimer); fadeTimer = null; return; }
         var k = Math.min(1, (Date.now() - t0) / dur);
         audio.volume = Math.max(0, from * Math.pow(0.001, k));
         if (k >= 1) { clearInterval(fadeTimer); fadeTimer = null; audio.pause(); audio.volume = BASE_VOL; }
       }, 30);
     }
     function tryPlay() {
+      cancelFade(); var gen = bgmGen; playPending = true;
       if (audio.paused) audio.volume = 0;
       if (audio.readyState >= 1) seekSaved();
       else audio.addEventListener('loadedmetadata', seekSaved, { once: true });
       var p = audio.play();
-      if (p && p.then) p.then(fadeIn).catch(function () {});
+      if (p && p.then) p.then(function () { if (gen !== bgmGen || sessionStorage.getItem('bgm') === 'off') { try { audio.pause(); } catch (e) {} return; } playPending = false; fadeIn(); }).catch(function () { if (gen === bgmGen) playPending = false; }); else playPending = false;
       reflect();
     }
     btn.addEventListener('click', function () {
-      if (audio.paused) { sessionStorage.setItem('bgm', 'on'); tryPlay(); }
-      else { fadeOutPause(); sessionStorage.setItem('bgm', 'off'); reflect(); }
+      if (!audio.paused || playPending) { sessionStorage.setItem('bgm', 'off'); stopNow(); btn.classList.remove('on'); }
+      else { sessionStorage.setItem('bgm', 'on'); tryPlay(); }
     });
     audio.addEventListener('play', reflect);
     audio.addEventListener('pause', reflect);
