@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Database — Aimless journey</title>
-<link rel="stylesheet" href="style.css?v=317">
-<script src="common.js?v=317"></script>
+<link rel="stylesheet" href="style.css?v=318">
+<script src="common.js?v=318"></script>
 </head>
 <body class="db-page">
 <div class="wrap">
@@ -169,18 +169,35 @@
   <footer class="site">© akibi_n</footer>
 </div>
 <script>
+var DB_SECS = ['profile','um','template','song'];
+function showDbSec(key, scrollTop) {
+  if (DB_SECS.indexOf(key) < 0) key = 'profile';
+  document.querySelectorAll('#dtabs button').forEach(function (x) {
+    x.classList.toggle('now', x.dataset.sec === key);
+  });
+  DB_SECS.forEach(function (k) {
+    var el = document.getElementById('sec-' + k);
+    if (el) el.hidden = key !== k;
+  });
+  try { sessionStorage.setItem('db-sec', key); } catch (e) {}
+  try { history.replaceState(null, '', '#' + key); } catch (e) {}
+  if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
+  var sec = document.getElementById('sec-' + key);
+  if (sec) { sec.classList.remove('db-fade'); void sec.offsetWidth; sec.classList.add('db-fade'); }
+}
 document.getElementById('dtabs').addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
-  document.querySelectorAll('#dtabs button').forEach(function (x) { x.classList.remove('now'); });
-  b.classList.add('now');
-  ['profile','um','template','song'].forEach(function (k) {
-    var el = document.getElementById('sec-' + k);
-    if (el) el.hidden = b.dataset.sec !== k;
-  });
-  window.scrollTo({ top: 0, behavior: 'instant' });
-  var sec = document.getElementById('sec-' + b.dataset.sec);
-  if (sec) { sec.classList.remove('db-fade'); void sec.offsetWidth; sec.classList.add('db-fade'); }
+  showDbSec(b.dataset.sec, true);
 });
+// リロードしても同じ項目に戻る（ハッシュ優先、なければ保存した項目）
+(function () {
+  var key = (location.hash || '').replace('#', '');
+  if (DB_SECS.indexOf(key) < 0) {
+    try { key = sessionStorage.getItem('db-sec') || ''; } catch (e) { key = ''; }
+  }
+  if (DB_SECS.indexOf(key) >= 0 && key !== 'profile') showDbSec(key, true);
+  else if (key === 'profile') { try { sessionStorage.setItem('db-sec', 'profile'); } catch (e) {} }
+})();
 
 document.querySelectorAll('.tpl-head').forEach(function (h) {
   h.addEventListener('click', function () {
