@@ -722,3 +722,6 @@ nav.main a:active .en,nav.main a.pressing .en,nav.main a:active .jp,nav.main a.p
 /* v291 reader meta separate lines */
 .reader-meta .reader-desc,.reader-meta .reader-date{ display:block; }
 .reader-meta .reader-date{ margin-top:2px; }
+
+/* v292 monochrome pencil ornament */
+.work::before{ content:"\270E\FE0E"; font-size:14px; line-height:1; color:var(--rose,#b98a94); opacity:.85; font-family:"Shippori Mincho",serif; }
