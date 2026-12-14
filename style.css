@@ -711,3 +711,9 @@ nav.main a:active,nav.main a.pressing{ transform:none !important; opacity:1; box
 nav.main a .en,nav.main a .jp{ transition:transform .65s cubic-bezier(.22,.9,.32,1),opacity .65s ease; transform-origin:center; will-change:transform; }
 nav.main a:active .en,nav.main a.pressing .en{ transform:translateY(-2px) scale(1.14); }
 nav.main a:active .jp,nav.main a.pressing .jp{ transform:translateY(-1px) scale(1.1); opacity:.9; }
+
+/* v289 bottom nav: button itself soft, no text enlarge */
+nav.main a{ transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .7s ease,background-color .7s ease !important; transform-origin:center; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+nav.main a .en,nav.main a .jp{ transition:none !important; transform:none !important; }
+nav.main a:active,nav.main a.pressing{ transform:translateY(1px) scale(.965) !important; opacity:.88; background-color:rgba(246,238,238,.85) !important; box-shadow:none !important; }
+nav.main a:active .en,nav.main a.pressing .en,nav.main a:active .jp,nav.main a.pressing .jp{ transform:none !important; opacity:1; }
